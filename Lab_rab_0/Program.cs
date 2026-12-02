@@ -39,7 +39,8 @@ switch (operation)
         break;
 
     case "-":
-        Console.WriteLine("Извините, пока такой функции нет.");
+        double difference = a - b;
+        Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"Результат: {a} - {b} = {difference}"));
         break;
 
     default:
