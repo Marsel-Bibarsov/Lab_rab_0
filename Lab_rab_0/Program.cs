@@ -10,8 +10,17 @@ string? inputB = Console.ReadLine();
 string normalizedA = (inputA ?? "").Trim().Replace(',', '.');
 string normalizedB = (inputB ?? "").Trim().Replace(',', '.');
 
-bool validA = double.TryParse(normalizedA, NumberStyles.Float, CultureInfo.InvariantCulture, out double a);
-bool validB = double.TryParse(normalizedB, NumberStyles.Float, CultureInfo.InvariantCulture, out double b);
+bool validA = double.TryParse(
+    normalizedA,
+    NumberStyles.Float,
+    CultureInfo.InvariantCulture,
+    out double a);
+
+bool validB = double.TryParse(
+    normalizedB,
+    NumberStyles.Float,
+    CultureInfo.InvariantCulture,
+    out double b);
 
 if (!validA || !validB)
 {
@@ -20,4 +29,4 @@ if (!validA || !validB)
 }
 
 double sum = a + b;
-Console.WriteLine($"Сумма: {sum}");
+Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"Результат: {a} + {b} = {sum}"));
