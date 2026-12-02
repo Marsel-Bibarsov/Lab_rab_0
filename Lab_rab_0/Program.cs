@@ -28,5 +28,21 @@ if (!validA || !validB)
     return;
 }
 
-double sum = a + b;
-Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"Результат: {a} + {b} = {sum}"));
+Console.Write("Выберите действие (+ или -): ");
+string? operation = (Console.ReadLine() ?? "").Trim();
+
+switch (operation)
+{
+    case "+":
+        double sum = a + b;
+        Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"Результат: {a} + {b} = {sum}"));
+        break;
+
+    case "-":
+        Console.WriteLine("Извините, пока такой функции нет.");
+        break;
+
+    default:
+        Console.WriteLine("Ошибка: выберите '+' или '-'.");
+        break;
+}
